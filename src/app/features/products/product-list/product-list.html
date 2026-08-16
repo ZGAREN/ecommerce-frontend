@@ -1,0 +1,36 @@
+<div class="page-container">
+  <div class="header-bar">
+    <h1>Catalogue produits</h1>
+    <a routerLink="/cart" class="cart-link">🛒 Voir mon panier</a>
+  </div>
+
+  <div class="search-bar">
+    <input
+      type="text"
+      [(ngModel)]="searchTerm"
+      (keyup.enter)="onSearch()"
+      placeholder="Rechercher un produit..."
+    />
+    <button (click)="onSearch()">Rechercher</button>
+  </div>
+
+  @if (isLoading()) {
+    <p>Chargement...</p>
+  } @else if (products().length === 0) {
+    <p>Aucun produit trouvé.</p>
+  } @else {
+    <div class="product-grid">
+      @for (product of products(); track product.id) {
+        <div class="product-card">
+          <h3>{{ product.name }}</h3>
+          <p class="description">{{ product.description }}</p>
+          <p class="price">{{ product.price }} €</p>
+          <p class="stock">Stock : {{ product.stockQuantity }}</p>
+          <button (click)="addToCart(product.id)" [disabled]="product.stockQuantity === 0">
+            Ajouter au panier
+          </button>
+        </div>
+      }
+    </div>
+  }
+</div>
