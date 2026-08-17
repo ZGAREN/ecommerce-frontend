@@ -1,0 +1,18 @@
+<nav class="navbar">
+  <a routerLink="/products" class="brand">🛍️ MonShop</a>
+
+  <div class="nav-links">
+    <a routerLink="/products">Catalogue</a>
+    <a routerLink="/cart">Panier</a>
+    <a routerLink="/orders">Mes commandes</a>
+  </div>
+
+  <div class="nav-user">
+    @if (authService.currentUser(); as user) {
+      <span class="user-name">👤 {{ user.fullName }}</span>
+      <button (click)="logout()">Déconnexion</button>
+    } @else {
+      <a routerLink="/login">Connexion</a>
+    }
+  </div>
+</nav><p>navbar works!</p>
