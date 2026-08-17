@@ -1,0 +1,38 @@
+<div class="page-container">
+  @if (order()) {
+    <div class="success-box">
+      <h1>✅ Commande confirmée !</h1>
+      <p>Numéro de commande : <strong>#{{ order()!.id }}</strong></p>
+      <p>Statut : {{ order()!.status }}</p>
+      <p class="total">Total payé : <strong>{{ order()!.totalAmount }} €</strong></p>
+
+      <h3>Détail de la commande</h3>
+      <ul class="order-items">
+        @for (item of order()!.items; track item.id) {
+          <li>{{ item.quantity }} × {{ item.productName }} — {{ item.subtotal }} €</li>
+        }
+      </ul>
+
+      <a routerLink="/products" class="continue-btn">Continuer mes achats</a>
+    </div>
+  } @else {
+    <div class="confirm-box">
+      <h1>Valider ma commande</h1>
+      <p>En cliquant ci-dessous, votre panier sera transformé en commande, et le stock sera mis à jour.</p>
+
+      @if (errorMessage()) {
+        <div class="error-message">{{ errorMessage() }}</div>
+      }
+
+      <button (click)="confirmOrder()" [disabled]="isLoading()">
+        @if (isLoading()) {
+          Validation en cours...
+        } @else {
+          Confirmer la commande
+        }
+      </button>
+
+      <a routerLink="/cart" class="back-link">← Retour au panier</a>
+    </div>
+  }
+</div>

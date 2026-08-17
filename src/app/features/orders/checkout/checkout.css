@@ -1,0 +1,75 @@
+.page-container {
+  max-width: 600px;
+  margin: 60px auto;
+  padding: 0 20px;
+  font-family: 'Helvetica Neue', Arial, sans-serif;
+  text-align: center;
+}
+
+.confirm-box h1, .success-box h1 {
+  color: #1e3a5f;
+}
+
+.confirm-box button {
+  background: #1e3a5f;
+  color: white;
+  border: none;
+  padding: 14px 30px;
+  border-radius: 6px;
+  font-size: 16px;
+  font-weight: 700;
+  cursor: pointer;
+  margin: 20px 0;
+}
+
+.confirm-box button:disabled {
+  opacity: 0.6;
+}
+
+.back-link {
+  display: block;
+  color: #1e3a5f;
+  margin-top: 10px;
+}
+
+.error-message {
+  background: #fde8e8;
+  color: #c53030;
+  padding: 10px;
+  border-radius: 4px;
+  margin: 16px 0;
+}
+
+.success-box {
+  border: 1px solid #d1e7dd;
+  background: #f0fdf4;
+  border-radius: 8px;
+  padding: 30px;
+}
+
+.total {
+  font-size: 18px;
+  margin: 16px 0;
+}
+
+.order-items {
+  text-align: left;
+  list-style: none;
+  padding: 0;
+}
+
+.order-items li {
+  padding: 8px 0;
+  border-bottom: 1px solid #ddd;
+}
+
+.continue-btn {
+  display: inline-block;
+  margin-top: 20px;
+  background: #1e3a5f;
+  color: white;
+  padding: 10px 24px;
+  border-radius: 6px;
+  text-decoration: none;
+  font-weight: 600;
+}
