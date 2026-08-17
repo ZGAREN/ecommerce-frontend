@@ -1,0 +1,25 @@
+<div class="page-container">
+  <h1>Mes commandes</h1>
+
+  @if (isLoading()) {
+    <p>Chargement...</p>
+  } @else if (orders().length === 0) {
+    <p class="empty">Vous n'avez pas encore passé de commande.</p>
+  } @else {
+    @for (order of orders(); track order.id) {
+      <div class="order-card">
+        <div class="order-header">
+          <span class="order-id">Commande #{{ order.id }}</span>
+          <span class="order-status status-{{ order.status.toLowerCase() }}">{{ order.status }}</span>
+        </div>
+        <div class="order-date">{{ order.createdAt | date:'dd/MM/yyyy HH:mm' }}</div>
+        <ul class="order-items">
+          @for (item of order.items; track item.id) {
+            <li>{{ item.quantity }} × {{ item.productName }} — {{ item.subtotal }} €</li>
+          }
+        </ul>
+        <div class="order-total">Total : <strong>{{ order.totalAmount }} €</strong></div>
+      </div>
+    }
+  }
+</div>

@@ -1,0 +1,86 @@
+.page-container {
+  max-width: 800px;
+  margin: 0 auto;
+  padding: 30px 20px;
+  font-family: 'Helvetica Neue', Arial, sans-serif;
+}
+
+h1 {
+  color: #1e3a5f;
+}
+
+.empty {
+  color: #888;
+  text-align: center;
+  padding: 60px 0;
+}
+
+.order-card {
+  border: 1px solid #e2e8ef;
+  border-radius: 8px;
+  padding: 18px;
+  margin-bottom: 16px;
+}
+
+.order-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 6px;
+}
+
+.order-id {
+  font-weight: 700;
+  color: #1e3a5f;
+}
+
+.order-status {
+  font-size: 12px;
+  padding: 3px 10px;
+  border-radius: 12px;
+  font-weight: 600;
+}
+
+.status-en_attente {
+  background: #fef3cd;
+  color: #856404;
+}
+
+.status-confirmee {
+  background: #d1e7dd;
+  color: #0f5132;
+}
+
+.status-expediee, .status-livree {
+  background: #cfe2ff;
+  color: #084298;
+}
+
+.status-annulee {
+  background: #f8d7da;
+  color: #842029;
+}
+
+.order-date {
+  font-size: 13px;
+  color: #888;
+  margin-bottom: 10px;
+}
+
+.order-items {
+  list-style: none;
+  padding: 0;
+  margin: 10px 0;
+}
+
+.order-items li {
+  padding: 4px 0;
+  font-size: 14px;
+}
+
+.order-total {
+  text-align: right;
+  border-top: 1px solid #eee;
+  padding-top: 10px;
+  margin-top: 10px;
+}
